@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Micron | Kampus technologiczny 3D</title>
+  <link rel="icon" href="assets/micron.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <main>
+    <canvas id="model" aria-label="Interaktywny model 3D kampusu Micron" tabindex="0"></canvas>
+    <div id="pins"></div>
+    <header>
+      <div class="brand"><img src="assets/micron.svg" alt="Micron"><div><h1>Kampus technologiczny</h1><p>Wizualizacja koncepcyjna 3D</p></div></div>
+      <div class="settings">
+        <div class="seg surface quality" role="group" aria-label="Jakość grafiki">
+          <button id="fast" aria-label="Szybki" aria-pressed="false">Szybki</button>
+          <button id="real" aria-label="Realistyczny" aria-pressed="true">Realistyczny</button>
+        </div>
+        <div class="seg surface" role="group" aria-label="Pora dnia">
+          <button id="day" aria-label="Dzień" aria-pressed="true" data-icon="sun"><span>Dzień</span></button>
+          <button id="night" aria-label="Noc" aria-pressed="false" data-icon="moon"><span>Noc</span></button>
+        </div>
+        <button id="photo" class="surface circle" title="Zapisz ujęcie 8K bez etykiet" aria-label="Zapisz ujęcie 8K bez etykiet" data-icon="photo"></button>
+        <button id="expand" class="surface circle" title="Pełny ekran" aria-label="Pełny ekran" data-icon="expand"></button>
+      </div>
+    </header>
+    <div class="compass-area">
+      <button id="compass" aria-label="Ustaw północ u góry" title="Ustaw północ u góry">
+        <svg viewBox="0 0 84 84" width="84" height="84"><circle cx="42" cy="42" r="28" fill="none" stroke="currentColor" opacity=".23"/>
+        <g fill="currentColor" text-anchor="middle" font-family="Inter,sans-serif" font-weight="650" font-size="10">
+          <text x="42" y="10">N</text>
+          <path d="M13 42h5M66 42h5M42 66v5" stroke="currentColor" stroke-width="1.6"/>
+        </g><path fill="#0762dc" d="M42 21 49 43 42 39 35 43Z"/><path fill="currentColor" opacity=".66" d="M42 63 49 43 42 39 35 43Z"/></svg>
+      </button>
+    </div>
+    <aside class="right">
+      <button class="surface circle" id="reset" title="Widok początkowy (R)" aria-label="Widok początkowy" data-icon="home"></button>
+      <div class="surface zoom">
+        <button aria-label="Przybliż" title="Przybliż (+)" id="in" data-icon="plus"></button>
+        <button aria-label="Oddal" title="Oddal (−)" id="out" data-icon="minus"></button>
+      </div>
+    </aside>
+    <nav class="surface dock" aria-label="Opcje widoku">
+      <button id="open-places" aria-label="Miejsca" popovertarget="places" title="Miejsca" data-icon="layout"><span>Miejsca</span></button>
+      <i></i>
+      <button id="orbit" aria-label="Autoobrót" aria-pressed="false" title="Autoobrót" data-icon="orbit"><span>Autoobrót</span></button>
+      <i></i>
+      <button id="tags" title="Pokaż lub ukryj etykiety" aria-label="Etykiety" aria-pressed="true" data-icon="pin"><span>Etykiety</span></button>
+      <i></i>
+      <button id="plan" title="Widok z góry" aria-label="Widok z góry" aria-pressed="false" data-icon="map"><span>Widok z góry</span></button>
+    </nav>
+    <div class="surface" id="places" popover aria-label="Miejsca na kampusie"></div>
+    <section class="surface focus" hidden>
+      <div class="focus-top"><div id="focus-ico"></div><h2></h2><button title="Cały kampus (Esc)" aria-label="Cały kampus" id="close" data-icon="x"></button></div>
+      <p></p>
+      <div id="compare" role="group" aria-label="Etap budowy głównej hali" hidden>
+        <button id="build" aria-pressed="true">W budowie</button>
+        <button id="built" aria-pressed="false">Zamknięta hala</button>
+      </div>
+      <div class="focus-nav"><button id="prev" title="Poprzednie miejsce" aria-label="Poprzednie miejsce" data-icon="left"></button><span></span><button id="next" title="Następne miejsce" aria-label="Następne miejsce" data-icon="right"></button></div>
+    </section>
+    <div id="loading" role="status"><div></div><p>Przygotowywanie kampusu…</p></div>
+    <dialog id="exposure" class="surface"><p role="status">Renderowanie 8K</p><progress value="0" max="16"></progress><button id="cancel">Anuluj</button></dialog>
+  </main>
+  <script type="module" src="main.js"></script>
+</body></html>
