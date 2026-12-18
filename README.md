@@ -1,3 +1,3 @@
 # Start
 
-## download repository and run "uruchom.bat"
+## download repository and run "uruchom.cmd"
